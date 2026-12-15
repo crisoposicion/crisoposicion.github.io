@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oposición Cris</title>
+<meta name="description" content="Estudio de la oposición de Biología y Geología: temario, repasos, probabilidad y simulacro de bolas.">
+<meta name="theme-color" content="#0b8a87">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Oposición">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#edf9f8,#071a1c);
+--band:#0b8a87;
+--ink:light-dark(#0d2a2c,#e4f7f6);
+--soft:light-dark(#4b6b6d,#94b9ba);
+--card:light-dark(#ffffff,#0f2628);
+--line:light-dark(#cfeae8,#22403f);
+--track:light-dark(#e0f4f2,#1a3536);
+--accent:light-dark(#d9482f,#ff7a5c);
+--ok:light-dark(#0a8a87,#4fd6cf);
+--warn:light-dark(#b86a00,#ffb84d);
+--l1:light-dark(#c6efec,#16494a);--l2:light-dark(#72d6d0,#1f7d79);--l3:light-dark(#0fa39c,#40d0c8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Outfit,Nunito,sans-serif;font-weight:600;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+textarea{padding:10px;width:100%;min-height:140px}
+header{background:var(--band);color:#f0fbfa;padding:max(18px,env(safe-area-inset-top)) 16px 0;overflow:hidden}
+.hwrap{max-width:760px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:end;gap:8px}
+.htxt{padding-bottom:22px}
+h1{font-size:clamp(30px,7.5vw,48px)}
+.count{margin:12px 0 0;font-weight:800;font-size:clamp(17px,4.4vw,21px)}
+.count b{font-family:Outfit,sans-serif;font-size:1.6em;color:#ffd166}
+.sum{margin:6px 0 0;font-weight:700;color:#d6f5f2;font-size:15px}
+.ntem{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-weight:800}
+.ntem b{font-family:Outfit,sans-serif;font-size:26px;min-width:2ch;text-align:center}
+.ntem .sec{width:46px;padding:0;font-size:22px}
+.ntem .sec:disabled{opacity:.35}
+.mk.on{background:var(--track);border-color:var(--ok);color:var(--ok)}
+.animo{margin:0 0 6px;font-family:Outfit,sans-serif;font-weight:700;font-size:clamp(20px,5vw,26px);color:#ffd166}
+.rem{margin:10px 0 0;font-size:14px;font-style:italic;color:#e6faf8;max-width:34ch}
+.fx{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px;align-items:center}
+.fbtn{min-height:32px;border:0;background:none;color:#d6f5f2;padding:0;font-weight:600;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.fx input{background:#fff;color:#0d2a2c;border:0}
+.plant{position:relative;justify-self:center;width:100%;max-width:260px;border:0;background:none;padding:0;touch-action:manipulation}
+.plant svg{display:block;width:100%;height:auto}
+.plant .head{transform-origin:150px 150px;transition:transform .6s,filter .6s}
+.plant.thirsty .head{transform:rotate(-14deg);filter:saturate(.7)}
+.plant.wet .head{animation:sway .6s ease-in-out 2}
+@keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(2.5deg)}}
+.drop{position:absolute;pointer-events:none;width:10px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#7cc7f2;animation:fall 1s ease-in forwards}
+@keyframes fall{from{opacity:1;transform:translateY(-30px)}to{opacity:0;transform:translateY(70px)}}
+.hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:#06302f;color:#f0fbfa;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:20px 16px max(40px,env(safe-area-inset-bottom))}
+section{margin-top:26px}
+section>h2{font-size:24px;margin-bottom:4px}
+.lead{margin:0 0 12px;color:var(--soft);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.stat b{display:block;font-family:Outfit,sans-serif;font-size:28px;line-height:1.1}
+.stat span{font-size:13px;color:var(--soft);font-weight:700}
+.stat.hot b{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.due{display:grid;gap:10px}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.num{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;font-family:Outfit,sans-serif;font-weight:700;font-size:19px;background:var(--track)}
+.tt{flex:1 1 180px}
+.tt h3{font-size:18px;font-family:Nunito,sans-serif;font-weight:800;line-height:1.25}
+.tt p{margin:2px 0 0;color:var(--soft);font-size:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.go{min-height:46px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:800;padding:0 16px}
+.sec{min-height:46px;border:1px solid var(--line);background:transparent;border-radius:14px;padding:0 14px;font-weight:700;font-size:15px}
+.late{color:var(--accent);font-weight:800}
+.empty{color:var(--soft);margin:0}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.filters button{min-height:40px;border:1px solid var(--line);background:transparent;border-radius:99px;padding:0 14px;font-weight:700;font-size:14px}
+.filters button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px}
+.grid button{aspect-ratio:1;min-height:44px;border:1px solid var(--line);border-radius:12px;font-family:Outfit,sans-serif;font-weight:700;font-size:16px;background:var(--card);position:relative}
+.grid button.l1{background:var(--l1)}.grid button.l2{background:var(--l2)}.grid button.l3{background:var(--l3);color:light-dark(#fff,#071a1c)}
+.grid button.weak{border:2px dashed var(--accent)}
+.grid button.due::after{content:"";position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.grid button.sel{outline:3px solid var(--ink);outline-offset:1px}
+.grid button.dim{opacity:.25}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--soft);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:4px;border:1px solid var(--line)}
+#panel{margin-top:12px}
+#panel .row{align-items:flex-start}
+#panel label{display:block;font-size:13px;font-weight:800;color:var(--soft);margin:12px 0 4px}
+#panel input[type=text],#panel textarea{width:100%}
+#panel textarea{min-height:80px}
+.steps{display:flex;gap:4px;margin-top:10px}
+.steps i{flex:1;height:8px;border-radius:99px;background:var(--track)}
+.steps i.on{background:var(--ok)}
+.balls{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.ball{width:62px;height:62px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#ffd166 19% 100%);color:#0d2a2c;font-family:Outfit,sans-serif;font-weight:700;font-size:22px;box-shadow:inset -4px -6px 0 rgba(0,0,0,.12)}
+.ball[aria-pressed=true]{background:radial-gradient(circle at 35% 30%,#fff 0 18%,var(--accent) 19% 100%);color:#fff}
+.ball.pop{animation:pop .4s ease-out backwards}
+@keyframes pop{from{transform:scale(0) rotate(-90deg)}}
+.blist{display:grid;gap:6px;margin:0 0 12px;padding:0;list-style:none;font-size:15px}
+.blist li{display:flex;gap:8px;align-items:baseline}
+.blist b{font-family:Outfit,sans-serif;min-width:2.2em}
+.timer{font-family:Outfit,sans-serif;font-size:clamp(40px,12vw,64px);font-weight:600;line-height:1;margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.pbig{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.pbig b{font-family:Outfit,sans-serif;font-size:clamp(46px,13vw,68px);line-height:1;color:var(--band)}
+:root[data-theme=dark] .pbig b{color:var(--ok)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pbig b{color:var(--ok)}}
+.pbig p{margin:0;flex:1 1 220px;font-weight:700}
+.prows{display:grid;gap:6px;margin-top:14px}
+.prow{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px;color:var(--soft);font-weight:700}
+.prow.me{color:var(--ink)}
+.prow .bar{margin:0;height:12px}
+.prow .bar i{background:var(--l2)}.prow.me .bar i{background:var(--band)}
+.prow span:last-child{text-align:end;color:var(--ink)}
+.pctl{display:flex;gap:8px;align-items:center;margin-top:14px;font-weight:700;font-size:15px;flex-wrap:wrap}
+.ck{display:grid;gap:14px}
+.ck h3{font-size:19px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ck h3 small{font-family:Nunito,sans-serif;font-size:14px;color:var(--soft);font-weight:700}
+.bar{height:8px;background:var(--track);border-radius:99px;margin:8px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .4s}
+.ck ul{list-style:none;margin:0;padding:0}
+.ck li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+.ck li:last-child{border:0}
+.ck li label{flex:1;display:flex;gap:10px;align-items:center;min-height:46px;cursor:pointer}
+.ck li input{width:22px;height:22px;min-height:0;accent-color:var(--band);flex:none}
+.ck li.done span{color:var(--soft);text-decoration:line-through}
+.x{border:0;background:none;color:var(--soft);font-size:20px;width:44px;height:44px;flex:none}
+.add{display:flex;gap:8px;margin-top:8px}
+.add input{flex:1}
+details{margin-top:26px}
+summary{font-family:Outfit,sans-serif;font-size:20px;font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:10px 0}
+.set label{font-size:13px;font-weight:800;color:var(--soft);display:grid;gap:4px}
+.note{font-size:13px;color:var(--soft);text-align:center;margin-top:22px}
+.toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%,140%);background:var(--ink);color:var(--bg);border-radius:16px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:12px;font-weight:700;transition:transform .25s;z-index:9;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0)}
+.toast button{white-space:nowrap;flex:none;min-height:40px;border:0;border-radius:12px;background:#ffd166;color:#0d2a2c;font-weight:800;padding:0 14px}
+@media(max-width:520px){.hwrap{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sum{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="hwrap">
+  <div class="htxt">
+   <p class="animo">¡Ánimo, Cris!</p>
+   <h1>Oposición Biología y Geología</h1>
+   <p class="count" id="count">Murcia 2027</p>
+   <p class="sum" id="sum">Cargando…</p>
+   <p class="rem">No todos los días se rinde igual, y no pasa nada. Lo que cuenta es seguir.</p>
+   <div class="fx"><button class="fbtn" id="fbtn" aria-expanded="false" aria-label="Cambiar fecha del examen">Cambiar fecha</button><input type="date" id="fecha" aria-label="Fecha del examen" hidden></div>
+  </div>
+  <button class="plant" id="plant" aria-label="Regar la caléndula: apuntar que hoy has estudiado">
+   <svg viewBox="0 0 300 300" aria-hidden="true">
+    <path d="M150 250C147 215 154 180 150 140" stroke="#4f7d2a" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M150 214c-22-4-44-20-52-40 22 0 44 14 52 40z" fill="#6b9a3a" stroke="#2f4f18" stroke-width="3"/>
+    <path d="M151 196c20-6 38-24 42-44-20 2-38 18-42 44z" fill="#6b9a3a" stroke="#2f4f18" stroke-width="3"/>
+    <g class="head">
+     <path d="M150 150C150 140 150 134 150 128" stroke="#4f7d2a" stroke-width="8" stroke-linecap="round"/>
+     <g fill="#f7a80c" stroke="#a85f00" stroke-width="2.5"><ellipse cx="150" cy="60" rx="12" ry="30" transform="rotate(0 150 100)"/><ellipse cx="150" cy="60" rx="12" ry="30" transform="rotate(20 150 100)"/><ellipse cx="150" cy="60" rx="12" ry="30" transform="rotate(40 150 100)"/><ellipse cx="150" cy="60" rx="12" ry="30" transform="rotate(60 150 100)"/><ellipse cx="150" cy="60" rx="12" ry="30" transform="rotate(80 150 100)"/><ellipse cx="150" cy="60" rx="12" ry="30" transform="rotate(100 150 100)"/><ellipse cx="150" cy="60" rx="12" ry="30" transform="rotate(120 150 100)"/><ellipse cx="150" cy="60" rx="12" ry="30" transform="rotate(140 150 100)"/><ellipse cx="150" cy="60" rx="12" ry="30" transform="rotate(160 150 100)"/><ellipse cx="150" cy="60" rx="12" ry="30" transform="rotate(180 150 100)"/><ellipse cx="150" cy="60" rx="12" ry="30" transform="rotate(200 150 100)"/><ellipse cx="150" cy="60" rx="12" ry="30" transform="rotate(220 150 100)"/><ellipse cx="150" cy="60" rx="12" ry="30" transform="rotate(240 150 100)"/><ellipse cx="150" cy="60" rx="12" ry="30" transform="rotate(260 150 100)"/><ellipse cx="150" cy="60" rx="12" ry="30" transform="rotate(280 150 100)"/><ellipse cx="150" cy="60" rx="12" ry="30" transform="rotate(300 150 100)"/><ellipse cx="150" cy="60" rx="12" ry="30" transform="rotate(320 150 100)"/><ellipse cx="150" cy="60" rx="12" ry="30" transform="rotate(340 150 100)"/></g>
+     <g fill="#ffc928" stroke="#c47a00" stroke-width="2"><ellipse cx="150" cy="74" rx="9" ry="20" transform="rotate(12 150 100)"/><ellipse cx="150" cy="74" rx="9" ry="20" transform="rotate(37 150 100)"/><ellipse cx="150" cy="74" rx="9" ry="20" transform="rotate(62 150 100)"/><ellipse cx="150" cy="74" rx="9" ry="20" transform="rotate(87 150 100)"/><ellipse cx="150" cy="74" rx="9" ry="20" transform="rotate(112 150 100)"/><ellipse cx="150" cy="74" rx="9" ry="20" transform="rotate(137 150 100)"/><ellipse cx="150" cy="74" rx="9" ry="20" transform="rotate(162 150 100)"/><ellipse cx="150" cy="74" rx="9" ry="20" transform="rotate(187 150 100)"/><ellipse cx="150" cy="74" rx="9" ry="20" transform="rotate(212 150 100)"/><ellipse cx="150" cy="74" rx="9" ry="20" transform="rotate(237 150 100)"/><ellipse cx="150" cy="74" rx="9" ry="20" transform="rotate(262 150 100)"/><ellipse cx="150" cy="74" rx="9" ry="20" transform="rotate(287 150 100)"/><ellipse cx="150" cy="74" rx="9" ry="20" transform="rotate(312 150 100)"/><ellipse cx="150" cy="74" rx="9" ry="20" transform="rotate(337 150 100)"/><ellipse cx="150" cy="74" rx="9" ry="20" transform="rotate(362 150 100)"/></g>
+     <circle cx="150" cy="100" r="20" fill="#8a4a0b" stroke="#4d2600" stroke-width="3"/>
+     <g fill="#c77412"><circle cx="161.0" cy="100.0" r="2.6"/><circle cx="157.8" cy="107.8" r="2.6"/><circle cx="150.0" cy="111.0" r="2.6"/><circle cx="142.2" cy="107.8" r="2.6"/><circle cx="139.0" cy="100.0" r="2.6"/><circle cx="142.2" cy="92.2" r="2.6"/><circle cx="150.0" cy="89.0" r="2.6"/><circle cx="157.8" cy="92.2" r="2.6"/></g>
+    </g>
+    <path d="M86 236h128l-14 60h-100z" fill="#c8673b" stroke="#06302f" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="78" y="224" width="144" height="24" rx="6" fill="#e07c4a" stroke="#06302f" stroke-width="5"/>
+    <path d="M100 270h100" stroke="#a8532d" stroke-width="5" stroke-linecap="round"/>
+   </svg>
+   <span class="hint" id="hint">Riégala al estudiar</span>
+  </button>
+ </div>
+</header>
+<main>
+ <div class="stats" id="stats"></div>
+
+ <section>
+  <h2>Para repasar hoy</h2>
+  <p class="lead">Cada tema vuelve a los 15 días de estudiarlo, luego a los 30 y luego a los 60. Si un repaso cuesta, vuelve a empezar.</p>
+  <div class="due card" id="due"></div>
+ </section>
+
+ <section>
+  <h2>Temario</h2>
+  <p class="lead">Toca un tema para abrir su ficha. Ahí lo marcas como estudiado, flojo o dominado, y le pones título y notas.</p>
+  <div class="ntem"><span>Temas a estudiar</span><button class="sec" id="nminus" aria-label="Estudiar un tema menos">−</button><b id="nval">20</b><button class="sec" id="nplus" aria-label="Estudiar un tema más">+</button></div>
+  <p class="lead" id="nnote" style="font-size:14px"></p>
+  <div class="filters" id="filters">
+   <button data-f="all">Todos</button><button data-f="new">Sin empezar</button><button data-f="due">Toca repaso</button><button data-f="weak">Flojos</button><button data-f="good">Dominados</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="legend"><span><i></i>Sin empezar</span><span><i style="background:var(--l1)"></i>Estudiado</span><span><i style="background:var(--l2)"></i>Repasado</span><span><i style="background:var(--l3)"></i>Dominado</span><span><i style="border:2px dashed var(--accent)"></i>Flojo</span><span><i style="background:var(--accent);border-radius:50%"></i>Toca repaso</span></div>
+  <div id="panel"></div>
+ </section>
+
+ <section>
+  <h2>Probabilidad de que salga lo que estudias</h2>
+  <p class="lead">Cuenta los temas marcados como estudiados, repasados o dominados. Se calcula sobre el total de temas del temario oficial, porque las bolas salen al azar entre todos ellos.</p>
+  <div class="card" id="prob"></div>
+ </section>
+
+ <section>
+  <h2>Simulacro de bolas</h2>
+  <p class="lead">Saca bolas al azar como en el examen, elige un tema y escríbelo con el cronómetro.</p>
+  <div class="card">
+   <div class="row">
+    <button class="go" id="draw">Sacar bolas</button>
+    <label class="row" style="gap:6px;font-weight:700;font-size:15px">Bolas <select id="nb"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+    <label class="row" style="gap:6px;font-weight:700;font-size:15px">Minutos <input id="mins" type="number" min="5" max="300" step="5" style="width:90px"></label>
+   </div>
+   <div class="balls" id="balls"></div>
+   <ul class="blist" id="blist"></ul>
+   <div id="tbox" hidden>
+    <div class="timer" id="timer">0:00:00</div>
+    <div class="acts"><button class="go" id="tgo">Empezar</button><button class="sec" id="tstop">Parar</button></div>
+   </div>
+  </div>
+ </section>
+
+ <section>
+  <h2>El resto de la oposición</h2>
+  <p class="lead">Lo que no es temario. Añade o quita puntos según lo que pida la convocatoria.</p>
+  <div class="ck" id="ck"></div>
+ </section>
+
+ <details>
+  <summary>Ajustes</summary>
+  <p class="lead" style="font-weight:800;margin-top:10px">Copia de seguridad</p>
+  <p class="lead" style="font-size:14px">Todo se guarda en este dispositivo. Descarga una copia de vez en cuando (o antes de cambiar de móvil) y restáurala aquí si hace falta.</p>
+  <div class="acts" style="margin-bottom:16px"><button class="sec" id="bk">Descargar copia</button><label class="sec" style="display:inline-flex;align-items:center;cursor:pointer">Restaurar copia<input type="file" id="rs" accept=".json,application/json" hidden></label></div>
+  <p><label class="lead" style="display:flex;gap:10px;align-items:center;font-weight:800;flex-wrap:wrap">Temas del temario oficial <input type="number" id="ntot" min="10" max="120" style="width:100px"></label></p>
+  <p class="lead" style="font-size:14px">75 según el temario de Biología y Geología de la Orden de 9 de septiembre de 1993. Cámbialo solo si la convocatoria dice otro número.</p>
+  <p class="lead" id="fechanote"></p>
+  <label class="lead" for="tits" style="display:block;font-weight:800">Títulos de los temas: pega uno por línea, en orden (el número delante es opcional)</label>
+  <textarea id="tits" placeholder="1. La materia y sus propiedades…&#10;2. …"></textarea>
+  <div class="acts" style="margin-top:8px"><button class="go" id="savetits">Guardar títulos</button></div>
+ </details>
+
+ <p class="note" id="note"></p>
+</main>
+<div class="toast" id="toast" role="status"><span id="toasttxt"></span><button id="undo">Deshacer</button></div>
+
+<script>
+{
+const IV=[0,15,30,60];
+const LV=['Sin empezar','Estudiado','Repasado','Dominado'];
+const CK0=[
+ ['prog','Programación didáctica',['Elegir curso y enfoque de la programación','Leer el currículo vigente de la Región de Murcia','Competencias específicas, criterios y saberes','Evaluación: instrumentos y calificación','Atención a la diversidad','Ajustar extensión y formato a la convocatoria','Ensayar la defensa con cronómetro']],
+ ['prac','Parte práctica',['Problemas de genética','Identificar rocas, minerales y fósiles','Cortes geológicos y mapas topográficos','Claves dicotómicas de seres vivos','Diseño de prácticas de laboratorio y campo','Supuestos de convocatorias anteriores']],
+ ['tram','Trámites',['Vigilar la convocatoria en el BORM','Presentar la solicitud y pagar las tasas','Reunir la documentación de méritos']]
+];
+const LS='opos-bg-v1';
+let S={t:{},aj:{fecha:'2027-06-19',n:20,bolas:5,mins:120},dias:[],tit:[],ck:null};
+try{const r=localStorage.getItem(LS);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+
+let db=null,undoFn=null,toastT=0,sel=null,filt='all',balls=[],pick=null,tEnd=0,tInt=0;
+
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const today=()=>iso(new Date());
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+const fmt=s=>parse(s).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const N=()=>Math.max(1,Math.min(120,+S.aj.total||75));
+const G=()=>Math.max(1,Math.min(N(),+S.aj.n||20));
+const title=n=>S.tit[n-1]||'Tema '+n;
+const ckList=()=>S.ck||CK0.flatMap(([s,,items])=>items.map((txt,i)=>({id:s+i,s,txt,done:false})));
+
+function info(n){
+ const r=S.t['t'+n];
+ if(!r||!r.lvl)return{lvl:0};
+ const lvl=Math.min(3,r.lvl),next=addDays(r.last,IV[lvl]);
+ return{r,lvl,next,left:diff(today(),next)};
+}
+function streak(){
+ const set=new Set(S.dias);let d=today(),n=0;
+ if(!set.has(d))d=addDays(d,-1);
+ while(set.has(d)){n++;d=addDays(d,-1)}
+ return n;
+}
+function renderTop(){
+ const n=N();let st=0,dom=0,due=0;
+ for(let i=1;i<=n;i++){const f=info(i);if(f.lvl)st++;if(f.lvl>=3)dom++;if(f.lvl&&f.left<=0)due++}
+ const left=S.aj.fecha?diff(today(),S.aj.fecha):null;
+ $('count').innerHTML=left==null?'Murcia 2027':left>0?'Faltan <b>'+left+'</b> días':left===0?'<b>Hoy</b> es el examen. ¡Mucha suerte!':'Examen pasado';
+ const studied=S.dias.includes(today());
+ $('sum').textContent=(due?due+(due===1?' tema toca repasar hoy':' temas tocan repasar hoy'):'Repasos al día')+' · '+(studied?'hoy ya has estudiado':'hoy aún sin estudiar');
+ const sk=streak();
+ $('stats').innerHTML=[[st+'/'+G(),'Temas estudiados'],[dom,'Dominados'],[due,'Repasos hoy',due>0],[sk,sk===1?'Día de racha':'Días de racha']].map(([b,s,h])=>`<div class="stat${h?' hot':''}"><b>${b}</b><span>${s}</span></div>`).join('');
+ $('plant').classList.toggle('thirsty',!studied);
+ $('hint').textContent=studied?'Regada hoy ✓':'Riégala al estudiar';
+}
+function renderDue(){
+ const n=N(),rows=[];
+ for(let i=1;i<=n;i++){const f=info(i);if(f.lvl&&f.left<=0)rows.push([i,f])}
+ rows.sort((a,b)=>a[1].left-b[1].left);
+ $('due').innerHTML=rows.length?rows.map(([i,f])=>`<div class="row" data-n="${i}">
+  <div class="num" style="background:var(--l${f.lvl})">${i}</div>
+  <div class="tt"><h3>${esc(title(i))}</h3><p>${LV[f.lvl]} · ${f.left<0?'<span class="late">atrasado '+(-f.left)+(f.left===-1?' día':' días')+'</span>':'toca hoy'}</p></div>
+  <div class="acts"><button class="go" data-a="up">Repasado</button><button class="sec" data-a="weak">Me costó</button></div></div>`).join('')
+ :'<p class="empty">No toca repasar nada hoy. Puedes estudiar un tema nuevo del temario.</p>';
+}
+function match(f){
+ if(filt==='new')return!f.lvl;
+ if(filt==='due')return f.lvl&&f.left<=0;
+ if(filt==='weak')return!!(f.lvl&&f.r.flojo);
+ if(filt==='good')return f.lvl>=3;
+ return true;
+}
+function renderGrid(){
+ const n=G(),b=[];
+ for(let i=1;i<=n;i++){const f=info(i);
+  b.push(`<button data-n="${i}" class="l${f.lvl}${f.lvl&&f.r.flojo?' weak':''}${f.lvl&&f.left<=0?' due':''}${sel===i?' sel':''}${match(f)?'':' dim'}" aria-label="Tema ${i}: ${esc(title(i))}, ${LV[f.lvl]}">${i}</button>`)}
+ $('grid').innerHTML=b.join('');
+ for(const x of document.querySelectorAll('#filters button'))x.setAttribute('aria-pressed',String(x.dataset.f===filt));
+}
+function renderPanel(){
+ if(!sel||sel>G()){$('panel').innerHTML='';return}
+ const f=info(sel),r=f.r||{};
+ const hist=(r.hist||[]).slice(0,6).map(fmt).join(' · ');
+ $('panel').innerHTML=`<div class="card" data-n="${sel}">
+  <div class="row"><div class="num" style="background:var(--l${f.lvl})">${sel}</div>
+   <div class="tt"><h3>${esc(title(sel))}</h3><p>${LV[f.lvl]}${f.lvl?' · próximo repaso '+(f.left<=0?'<span class="late">hoy</span>':fmt(f.next)):''}</p></div>
+   <button class="x" data-a="close" aria-label="Cerrar ficha">×</button></div>
+  <div class="steps">${[1,2,3].map(k=>`<i class="${k<=f.lvl?'on':''}"></i>`).join('')}</div>
+  <div class="acts" style="margin-top:12px">
+   ${f.lvl?`<button class="go" data-a="up">Repasado hoy</button><button class="sec" data-a="weak">Me costó</button><button class="sec" data-a="reset">Sin empezar</button>`:`<button class="go" data-a="up">Estudiado hoy</button>`}
+  </div>
+  <div class="acts" style="margin-top:8px">
+   ${f.lvl&&r.flojo?'<button class="sec mk on" data-a="noflojo">Quitar flojo</button>':'<button class="sec" data-a="flojo">Marcar como flojo</button>'}${f.lvl>=3?'<button class="sec mk on" data-a="nodom">Quitar dominado</button>':'<button class="sec" data-a="dom">Marcar como dominado</button>'}
+  </div>
+  ${hist?`<p class="lead" style="margin:10px 0 0">Veces: ${hist}</p>`:''}
+  <label for="ptit">Título</label><input type="text" id="ptit" value="${esc(S.tit[sel-1]||'')}" placeholder="Tema ${sel}">
+  <label for="pnota">Notas (autores, esquemas, lo que se olvida)</label><textarea id="pnota">${esc(r.nota||'')}</textarea>
+ </div>`;
+}
+function pAny(n,m,k){if(k>n)k=n;let q=1;for(let i=0;i<k;i++)q*=Math.max(0,n-m-i)/(n-i);return 1-q}
+const pc=x=>{const v=x*100;return(v>99.5&&v<100?'>99':v<0.5&&v>0?'<1':Math.round(v))+' %'};
+function renderProb(){
+ const n=N(),k=Math.min(+S.aj.bolas||5,n);let m=0,dm=0;
+ for(let i=1;i<=n;i++){const f=info(i);if(f.lvl)m++;if(f.lvl>=3)dm++}
+ const p=pAny(n,m,k),pd=pAny(n,dm,k);
+ const g=G(),ms=[...new Set([m,g,...[.25,.5,.75].map(x=>Math.round(n*x))])].filter(x=>x>0||x===m).sort((a,b)=>a-b);
+ $('prob').innerHTML=`<div class="pbig"><b>${pc(p)}</b><p>de que al menos una de las ${k} bolas sea un tema que has estudiado (${m} de los ${n} del temario).${m?` Que salga uno dominado: ${pc(pd)}.`:''}</p></div>
+  <div class="prows">${ms.map(x=>`<div class="prow${x===m?' me':''}"><span>${x===m?'Ahora, '+x:x===g?'Objetivo, '+x:x} ${x===1?'tema':'temas'}</span><div class="bar"><i style="width:${pAny(n,x,k)*100}%"></i></div><span>${pc(pAny(n,x,k))}</span></div>`).join('')}</div>
+  <div class="pctl"><label for="nb2">Bolas que se sacan</label><select id="nb2">${[2,3,4,5,6].map(v=>`<option${v===(+S.aj.bolas||5)?' selected':''}>${v}</option>`).join('')}</select></div>`;
+}
+function renderBalls(){
+ $('balls').innerHTML=balls.map((n,i)=>`<button class="ball pop" style="animation-delay:${i*.15}s" data-n="${n}" aria-pressed="${pick===n}">${n}</button>`).join('');
+ $('blist').innerHTML=balls.map(n=>`<li><b>${n}</b><span>${esc(title(n))} · <span style="color:var(--soft)">${LV[info(n).lvl]}</span></span></li>`).join('');
+ $('tbox').hidden=!balls.length;
+}
+function renderCk(){
+ const L=ckList();
+ $('ck').innerHTML=CK0.map(([s,name])=>{const it=L.filter(x=>x.s===s),d=it.filter(x=>x.done).length;
+  return`<div class="card" data-s="${s}"><h3>${name}<small>${d}/${it.length}</small></h3>
+  <div class="bar"><i style="width:${it.length?d/it.length*100:0}%"></i></div>
+  <ul>${it.map(x=>`<li class="${x.done?'done':''}" data-id="${esc(x.id)}"><label><input type="checkbox"${x.done?' checked':''}><span>${esc(x.txt)}</span></label><button class="x" data-a="del" aria-label="Quitar">×</button></li>`).join('')}</ul>
+  <form class="add"><input placeholder="Añadir un punto" aria-label="Añadir un punto a ${name}"><button class="sec">Añadir</button></form></div>`}).join('');
+}
+function renderSettings(){
+ if(document.activeElement!==$('fecha'))$('fecha').value=S.aj.fecha||'';
+ $('nval').textContent=G();$('nminus').disabled=G()<=1;$('nplus').disabled=G()>=N();
+ $('nnote').textContent='Las casillas de abajo son los temas que vas a preparar. La probabilidad se calcula sobre los '+N()+' temas del temario oficial.';
+ if(document.activeElement!==$('ntot'))$('ntot').value=N();
+ $('fbtn').textContent=S.aj.fecha?'Cambiar fecha':'Poner fecha del examen';
+ $('nb').value=String(S.aj.bolas||5);
+ if(document.activeElement!==$('mins'))$('mins').value=S.aj.mins||120;
+ $('fechanote').textContent='La fecha del examen se cambia arriba, junto a la cuenta atrás. Revisa en las bases cuántas bolas se sacan y cuánto dura la prueba.';
+}
+function render(){renderProb();renderTop();renderDue();renderGrid();renderSettings()}
+function renderAll(){render();renderPanel();renderCk()}
+
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function put(key,val){
+ saveLocal();
+ if(db)db.doc('op/'+key).set(val).catch(()=>{note('No se ha podido guardar en la nube. Si te han compartido la página, pide permiso para editar.');toast('No se ha guardado',null)});
+}
+function note(t){$('note').textContent=t}
+function toast(t,fn){
+ undoFn=fn;$('toasttxt').textContent=t;$('undo').style.display=fn?'':'none';
+ $('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),5000);
+}
+const clone=o=>o?JSON.parse(JSON.stringify(o)):null;
+function logDay(){
+ const t=today();if(S.dias.includes(t))return;
+ S.dias=[t,...S.dias].sort().reverse().slice(0,800);put('dias',{list:S.dias});
+}
+function setTema(n,fn,msg){
+ const k='t'+n,prev=clone(S.t[k]),prevD=S.dias.slice();
+ const r=clone(S.t[k])||{lvl:0,last:'',hist:[],nota:''};
+ fn(r);S.t[k]=r;put(k,r);
+ if(msg)logDay();
+ render();renderPanel();if(balls.length)renderBalls();
+ if(msg)toast(msg,()=>{S.t[k]=prev||{lvl:0,last:'',hist:[],nota:r.nota};put(k,S.t[k]);if(prevD.length!==S.dias.length){S.dias=prevD;put('dias',{list:S.dias})}render();renderPanel()});
+}
+function act(n,a){
+ const t=today(),H=r=>{r.last=t;r.hist=[t,...(r.hist||[]).filter(d=>d!==t)].slice(0,20)};
+ if(a==='up')setTema(n,r=>{r.lvl=Math.min(3,Math.min(3,r.lvl||0)+1);r.flojo=false;H(r)},'Tema '+n+(info(n).lvl?' repasado':' estudiado'));
+ else if(a==='weak')setTema(n,r=>{r.lvl=1;r.flojo=true;H(r)},'Tema '+n+' flojo: vuelve en 15 días');
+ else if(a==='reset')setTema(n,r=>{r.lvl=0;r.last='';r.flojo=false},'Tema '+n+' sin empezar');
+ else if(a==='flojo')setTema(n,r=>{r.lvl=1;r.flojo=true;H(r)},'Tema '+n+' marcado como flojo: vuelve en 15 días');
+ else if(a==='noflojo')setTema(n,r=>{r.flojo=false},'Tema '+n+' ya no está flojo');
+ else if(a==='dom')setTema(n,r=>{r.pl=Math.min(2,r.lvl||0);r.plast=r.last||'';r.lvl=3;r.flojo=false;H(r)},'Tema '+n+' dominado: vuelve en 60 días');
+ else if(a==='nodom')setTema(n,r=>{const pl=r.pl==null?2:r.pl;r.lvl=pl;r.last=pl?(r.plast||r.last):'';delete r.pl;delete r.plast},'Tema '+n+' ya no está como dominado');
+}
+
+$('due').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b)act(+b.closest('[data-n]').dataset.n,b.dataset.a)});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;const n=+b.dataset.n;sel=sel===n?null:n;renderGrid();renderPanel();if(sel)$('panel').scrollIntoView({block:'nearest',behavior:'smooth'})});
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;renderGrid()});
+$('panel').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;if(b.dataset.a==='close'){sel=null;renderGrid();renderPanel()}else act(sel,b.dataset.a)});
+$('panel').addEventListener('change',e=>{
+ if(e.target.id==='ptit'){const tit=S.tit.slice();while(tit.length<N())tit.push('');tit[sel-1]=e.target.value.trim();S.tit=tit;put('titulos',{list:tit});render();renderPanel()}
+ if(e.target.id==='pnota'){const k='t'+sel,r=clone(S.t[k])||{lvl:0,last:'',hist:[]};r.nota=e.target.value;S.t[k]=r;put(k,r);toast('Nota guardada',null)}
+});
+
+$('draw').addEventListener('click',()=>{
+ const nb=+$('nb').value,pool=Array.from({length:N()},(_,i)=>i+1);
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ balls=pool.slice(0,nb).sort((a,b)=>a-b);pick=null;renderBalls();
+});
+$('balls').addEventListener('click',e=>{const b=e.target.closest('.ball');if(!b)return;pick=+b.dataset.n;for(const x of document.querySelectorAll('.ball')){x.classList.remove('pop');x.setAttribute('aria-pressed',String(+x.dataset.n===pick))}});
+$('nb').addEventListener('change',()=>{S.aj.bolas=+$('nb').value;put('ajustes',S.aj);renderProb()});
+$('prob').addEventListener('change',e=>{if(e.target.id!=='nb2')return;S.aj.bolas=+e.target.value;put('ajustes',S.aj);render()});
+$('mins').addEventListener('change',()=>{const m=Math.max(5,Math.min(300,+$('mins').value||120));S.aj.mins=m;put('ajustes',S.aj);if(!tEnd)showT(m*60)});
+function showT(s){s=Math.max(0,Math.round(s));$('timer').textContent=Math.floor(s/3600)+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60)}
+function tick(){const s=(tEnd-Date.now())/1000;showT(s);if(s<=0){clearInterval(tInt);tEnd=0;$('timer').textContent='¡Tiempo!';$('tgo').textContent='Empezar'}}
+$('tgo').addEventListener('click',()=>{if(tEnd)return;tEnd=Date.now()+(S.aj.mins||120)*60000;$('tgo').textContent='En marcha';clearInterval(tInt);tInt=setInterval(tick,1000);tick();if(pick)logDay(),renderTop()});
+$('tstop').addEventListener('click',()=>{clearInterval(tInt);tEnd=0;$('tgo').textContent='Empezar';showT((S.aj.mins||120)*60)});
+
+$('ck').addEventListener('change',e=>{
+ if(e.target.type!=='checkbox')return;const id=e.target.closest('li').dataset.id;
+ const L=clone(ckList());const x=L.find(y=>y.id===id);if(!x)return;x.done=e.target.checked;S.ck=L;put('checklist',{items:L});renderCk();
+});
+$('ck').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-a=del]');if(!b)return;const id=b.closest('li').dataset.id;
+ const prev=clone(ckList()),L=prev.filter(y=>y.id!==id);S.ck=L;put('checklist',{items:L});renderCk();
+ toast('Punto quitado',()=>{S.ck=prev;put('checklist',{items:prev});renderCk()});
+});
+$('ck').addEventListener('submit',e=>{
+ e.preventDefault();const inp=e.target.querySelector('input'),txt=inp.value.trim();if(!txt)return;
+ const s=e.target.closest('[data-s]').dataset.s,L=clone(ckList());L.push({id:s+'-'+Date.now().toString(36),s,txt,done:false});
+ S.ck=L;put('checklist',{items:L});renderCk();const f=document.querySelector(`#ck [data-s="${s}"] .add input`);if(f)f.focus();
+});
+
+$('fbtn').addEventListener('click',()=>{const f=$('fecha'),o=f.hidden;f.hidden=!o;$('fbtn').setAttribute('aria-expanded',String(o));if(o){f.focus();try{f.showPicker()}catch(e){}}});
+$('fecha').addEventListener('change',()=>{if(!$('fecha').value)return;S.aj.fecha=$('fecha').value;put('ajustes',S.aj);$('fecha').hidden=true;$('fbtn').setAttribute('aria-expanded','false');render();toast('Fecha del examen cambiada',null)});
+function setN(v){const prev=G();S.aj.n=Math.max(1,Math.min(N(),v));if(S.aj.n===prev)return;put('ajustes',S.aj);if(sel>G())sel=null;render();renderPanel();toast('Objetivo: '+G()+' temas',()=>{S.aj.n=prev;put('ajustes',S.aj);render();renderPanel()})}
+$('nminus').addEventListener('click',()=>setN(G()-1));
+$('nplus').addEventListener('click',()=>setN(G()+1));
+$('ntot').addEventListener('change',()=>{S.aj.total=Math.max(10,Math.min(120,+$('ntot').value||75));put('ajustes',S.aj);if(sel>N())sel=null;balls=balls.filter(b=>b<=N());if(pick>N())pick=null;renderAll();renderBalls()});
+$('savetits').addEventListener('click',()=>{
+ const lines=$('tits').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>l.replace(/^(tema\s*)?\d+\s*[\.\-:)]?\s*/i,''));
+ if(!lines.length)return;const prev=S.tit.slice();S.tit=lines.slice(0,120);put('titulos',{list:S.tit});renderAll();
+ toast(lines.length+' títulos guardados',()=>{S.tit=prev;put('titulos',{list:prev});renderAll()});
+});
+
+$('undo').addEventListener('click',()=>{if(undoFn)undoFn();undoFn=null;$('toast').classList.remove('on')});
+const plant=$('plant');let wetT=0;
+plant.addEventListener('click',()=>{
+ const had=S.dias.includes(today());logDay();renderTop();
+ plant.classList.remove('wet');void plant.offsetWidth;plant.classList.add('wet');clearTimeout(wetT);wetT=setTimeout(()=>plant.classList.remove('wet'),1400);
+ const w=plant.clientWidth;
+ for(let k=0;k<5;k++){const d=document.createElement('span');d.className='drop';d.style.left=(w*.3+k*w*.1)+'px';d.style.top=(w*.15)+'px';d.style.animationDelay=(k*.1)+'s';plant.appendChild(d);setTimeout(()=>d.remove(),1600)}
+ if(!had)toast('Día de estudio apuntado',()=>{S.dias=S.dias.filter(d=>d!==today());put('dias',{list:S.dias});renderTop()});
+});
+
+renderAll();showT((S.aj.mins||120)*60);
+setInterval(render,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+
+note('Guardado en este dispositivo.');
+$('bk').addEventListener('click',()=>{
+ const blob=new Blob([JSON.stringify({app:'oposicion',v:1,fecha:today(),datos:S},null,1)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='oposicion-copia-'+today()+'.json';document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('Copia descargada',null);
+});
+$('rs').addEventListener('change',async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const j=JSON.parse(await f.text()),d=j&&j.datos;if(!d||typeof d!=='object'||!d.aj)throw 0;
+  const prev=clone(S);
+  S={t:d.t&&typeof d.t==='object'?d.t:{},aj:Object.assign({fecha:'2027-06-19',n:20,bolas:5,mins:120},d.aj),dias:Array.isArray(d.dias)?d.dias.map(String):[],tit:Array.isArray(d.tit)?d.tit.map(String):[],ck:Array.isArray(d.ck)?d.ck:null};
+  sel=null;saveLocal();renderAll();toast('Copia restaurada',()=>{S=prev;saveLocal();renderAll()});
+ }catch(err){toast('Ese archivo no es una copia válida',null)}
+});
+window.addEventListener('pageshow',()=>render());
+if('serviceWorker' in navigator){
+ let reloaded=false;
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})});
+ }).catch(()=>{});
+ const had=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});
+}
+}
+</script>
+</body>
+</html>
