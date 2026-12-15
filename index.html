@@ -297,7 +297,7 @@ function renderTop(){
  const left=S.aj.fecha?diff(today(),S.aj.fecha):null;
  $('count').innerHTML=left==null?'Murcia 2027':left>0?'Faltan <b>'+left+'</b> días':left===0?'<b>Hoy</b> es el examen. ¡Mucha suerte!':'Examen pasado';
  const studied=S.dias.includes(today());
- $('sum').textContent=(due?due+(due===1?' tema toca repasar hoy':' temas tocan repasar hoy'):'Repasos al día')+' · '+(studied?'hoy ya has estudiado':'hoy aún sin estudiar');
+ $('sum').textContent=studied?'Hoy ya has estudiado ✓':'Hoy aún sin estudiar';
  const sk=streak();
  $('stats').innerHTML=[[st+'/'+G(),'Temas estudiados'],[dom,'Dominados'],[due,'Repasos hoy',due>0],[sk,sk===1?'Día de racha':'Días de racha']].map(([b,s,h])=>`<div class="stat${h?' hot':''}"><b>${b}</b><span>${s}</span></div>`).join('');
  $('plant').classList.toggle('thirsty',!studied);
