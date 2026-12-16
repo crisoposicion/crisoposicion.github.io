@@ -64,7 +64,7 @@ h1{font-size:clamp(26px,6.6vw,42px)}
 .drop{position:absolute;pointer-events:none;width:10px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#7cc7f2;animation:fall 1s ease-in forwards}
 @keyframes fall{from{opacity:1;transform:translateY(-30px)}to{opacity:0;transform:translateY(70px)}}
 .hrow{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;pointer-events:none}
-.unw{pointer-events:auto;position:relative;width:26px;height:26px;border-radius:50%;border:0;background:#06302f;color:#f0fbfa;display:grid;place-items:center;padding:0}
+.unw{position:absolute;left:83%;top:33%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;border:0;background:#06302f;color:#f0fbfa;display:grid;place-items:center;padding:0}
 .unw::after{content:"";position:absolute;inset:-9px}
 .unw svg{width:14px;height:14px}
 .unw[hidden]{display:none}
@@ -186,7 +186,7 @@ summary{font-family:Outfit,sans-serif;font-size:20px;font-weight:600;cursor:poin
     <path d="M100 270h100" stroke="#a8532d" stroke-width="5" stroke-linecap="round"/>
    </svg>
   </button>
-  <div class="hrow"><span class="hint" id="hint">Riégala al estudiar</span><button class="unw" id="unw" hidden aria-label="Deshacer el riego de hoy" title="Deshacer el riego de hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v6h6"/></svg></button></div>
+  <div class="hrow"><span class="hint" id="hint">Riégala al estudiar</span></div><button class="unw" id="unw" hidden aria-label="Deshacer el riego de hoy" title="Deshacer el riego de hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v6h6"/></svg></button>
   </div>
  </div>
 </header>
