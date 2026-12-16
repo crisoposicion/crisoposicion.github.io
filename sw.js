@@ -1,5 +1,5 @@
 // Guarda la app para que abra sin conexión y trae siempre la última versión cuando hay red.
-const CACHE = 'opos-v9';
+const CACHE = 'opos-v10';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})))).then(() => self.skipWaiting()));
