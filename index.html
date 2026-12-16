@@ -214,6 +214,7 @@ section>h2{font-size:24px;margin-bottom:4px}
 .m-dom{border:3px dashed var(--mdom)!important}.m-med{border:3px dashed var(--mmed)!important}.m-flo{border:3px dashed var(--mflo)!important}
 .dm .on.d-dom,.dm .on.d-med,.dm .on.d-flo{background:var(--card);color:var(--ink);border-width:3px;border-style:dashed}
 .dm .on.d-dom{border-color:var(--mdom)}.dm .on.d-med{border-color:var(--mmed)}.dm .on.d-flo{border-color:var(--mflo)}
+.ics{margin-bottom:18px}.ics h3{font-size:19px}
 .ck{display:grid;gap:14px}
 .ck h3{font-size:19px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .ck h3 small{font-family:Nunito,sans-serif;font-size:14px;color:var(--soft);font-weight:700}
@@ -353,6 +354,12 @@ summary{font-family:Outfit,sans-serif;font-size:20px;font-weight:600;cursor:poin
  <section style="margin-top:6px">
   <h2>Calendario de repasos</h2>
   <p class="lead">Tu plan semana a semana. Los días que riegas la caléndula salen marcados con ✕.</p>
+  <div class="card ics">
+   <h3>Pasarlo al calendario del iPhone</h3>
+   <p class="lead" style="font-size:14px;margin:4px 0 10px">Se abre un archivo de calendario y el iPhone te pregunta si quieres añadir los eventos. Si cambias el plan, vuelve a añadirlo.</p>
+   <div class="acts"><button class="go" id="icsplan">Añadir plan de repasos</button><button class="sec" id="icshor">Añadir horario de estudio</button></div>
+   <p class="lead" style="font-size:13px;margin:8px 0 0">El plan se añade como un evento de todo el día cada lunes. El horario añade solo las franjas de estudio (temario, programación, visu, clases y práctico) y se repite cada semana hasta el examen.</p>
+  </div>
   <div id="cal"></div>
  </section>
  <section>
@@ -667,6 +674,29 @@ plant.addEventListener('click',()=>{
  if(!had)toast('Día de estudio apuntado',()=>{S.dias=S.dias.filter(d=>d!==today());put();renderTop()});
 });
 
+function icsEsc(t){return String(t).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
+function icsDate(d){return d.replace(/-/g,'')}
+function stamp(){const d=new Date();return d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+'T'+pad(d.getUTCHours())+pad(d.getUTCMinutes())+pad(d.getUTCSeconds())+'Z'}
+function icsWrap(ev,name){return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//crisoposicion//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:'+icsEsc(name),...ev,'END:VCALENDAR'].join('\r\n')+'\r\n'}
+function openIcs(txt,fname){
+ const blob=new Blob([txt],{type:'text/calendar;charset=utf-8'}),u=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=u;a.rel='noopener';
+ if(!/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)||!('ontouchend' in document))a.download=fname;
+ document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},60000);
+}
+$('icsplan').addEventListener('click',()=>{
+ const st=stamp(),ev=P().filter(w=>w[0]>=monday()).flatMap(w=>['BEGIN:VEVENT','UID:plan-'+w[0]+'@crisoposicion','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+icsDate(w[0]),'DTEND;VALUE=DATE:'+icsDate(addDays(w[0],1)),'SUMMARY:'+icsEsc('Oposición: '+w[1]),'DESCRIPTION:'+icsEsc((w[2].length?'Temas: '+w[2].join(', ')+'. ':'')+'Semana del '+rng(w[0])),'TRANSP:TRANSPARENT','END:VEVENT']);
+ if(!ev.length)return toast('No hay semanas pendientes en el plan',null);
+ openIcs(icsWrap(ev,'Oposición: plan de repasos'),'plan-repasos.ics');
+});
+$('icshor').addEventListener('click',()=>{
+ const BY=['SU','MO','TU','WE','TH','FR','SA'],g={},st=stamp(),m=monday(),until=icsDate(S.aj.fecha||'2027-06-30')+'T235959';
+ for(let k=0;k<7;k++)for(const x of H(k)){if(!x[3])continue;const key=x[0]+'|'+x[1]+'|'+x[2];(g[key]=g[key]||{x,d:[]}).d.push(k)}
+ const ev=Object.values(g).flatMap(({x,d},i)=>{const first=d.map(k=>addDays(m,(k+6)%7)).sort()[0],t=v=>{const[h,mi]=v.split(':');return pad(+h)+pad(+mi)+'00'};
+  return['BEGIN:VEVENT','UID:hor-'+i+'-'+icsDate(first)+'@crisoposicion','DTSTAMP:'+st,'DTSTART:'+icsDate(first)+'T'+t(x[0]),'DTEND:'+icsDate(first)+'T'+t(x[1]),'RRULE:FREQ=WEEKLY;BYDAY='+d.map(k=>BY[k]).join(',')+';UNTIL='+until,'SUMMARY:'+icsEsc(x[2]),'END:VEVENT']});
+ if(!ev.length)return toast('No hay franjas de estudio en el horario',null);
+ openIcs(icsWrap(ev,'Oposición: horario'),'horario-estudio.ics');
+});
 function sheet(h){$('sbox').innerHTML=h;$('sheet').hidden=false;document.body.style.overflow='hidden'}
 function closeSheet(){$('sheet').hidden=true;$('sbox').innerHTML='';document.body.style.overflow=''}
 let edCtx=null;
