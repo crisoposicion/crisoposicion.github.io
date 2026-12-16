@@ -54,7 +54,8 @@ h1{font-size:clamp(26px,6.6vw,42px)}
 .fx{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px;align-items:center}
 .fbtn{min-height:32px;border:0;background:none;color:#d6f5f2;padding:0;font-weight:600;font-size:13px;text-decoration:underline;text-underline-offset:3px}
 .fx input{background:#fff;color:#0d2a2c;border:0}
-.plant{position:relative;justify-self:center;width:100%;max-width:260px;border:0;background:none;padding:0;touch-action:manipulation}
+.pw{position:relative;justify-self:center;width:100%;max-width:260px}
+.plant{position:relative;display:block;width:100%;border:0;background:none;padding:0;touch-action:manipulation}
 .plant svg{display:block;width:100%;height:auto}
 .plant .head{transform-origin:150px 150px;transition:transform .6s,filter .6s}
 .plant.thirsty .head{transform:rotate(-14deg);filter:saturate(.7)}
@@ -62,7 +63,11 @@ h1{font-size:clamp(26px,6.6vw,42px)}
 @keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(2.5deg)}}
 .drop{position:absolute;pointer-events:none;width:10px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#7cc7f2;animation:fall 1s ease-in forwards}
 @keyframes fall{from{opacity:1;transform:translateY(-30px)}to{opacity:0;transform:translateY(70px)}}
-.hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:#06302f;color:#f0fbfa;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.hrow{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;pointer-events:none}
+.unw{pointer-events:auto;width:40px;height:40px;border-radius:50%;border:2px solid #f0fbfa;background:#06302f;color:#f0fbfa;display:grid;place-items:center;padding:0}
+.unw svg{width:20px;height:20px}
+.unw[hidden]{display:none}
+.hint{background:#06302f;color:#f0fbfa;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
 main{max-width:760px;margin:0 auto;padding:20px 16px max(40px,env(safe-area-inset-bottom))}
 section{margin-top:26px}
 section>h2{font-size:24px;margin-bottom:4px}
@@ -162,6 +167,7 @@ summary{font-family:Outfit,sans-serif;font-size:20px;font-weight:600;cursor:poin
    <p class="rem">No todos los días se rinde igual, y no pasa nada. Lo que cuenta es seguir.</p>
    <div class="fx"><button class="fbtn" id="fbtn" aria-expanded="false" aria-label="Cambiar fecha del examen">Cambiar fecha</button><input type="date" id="fecha" aria-label="Fecha del examen" hidden></div>
   </div>
+  <div class="pw">
   <button class="plant" id="plant" aria-label="Regar la caléndula: apuntar que hoy has estudiado">
    <svg viewBox="0 0 300 300" aria-hidden="true">
     <path d="M150 250C147 215 154 180 150 140" stroke="#4f7d2a" stroke-width="8" fill="none" stroke-linecap="round"/>
@@ -178,8 +184,9 @@ summary{font-family:Outfit,sans-serif;font-size:20px;font-weight:600;cursor:poin
     <rect x="78" y="224" width="144" height="24" rx="6" fill="#e07c4a" stroke="#06302f" stroke-width="5"/>
     <path d="M100 270h100" stroke="#a8532d" stroke-width="5" stroke-linecap="round"/>
    </svg>
-   <span class="hint" id="hint">Riégala al estudiar</span>
   </button>
+  <div class="hrow"><span class="hint" id="hint">Riégala al estudiar</span><button class="unw" id="unw" hidden aria-label="Deshacer el riego de hoy" title="Deshacer el riego de hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v6h6"/></svg></button></div>
+  </div>
  </div>
 </header>
 <main>
@@ -302,7 +309,7 @@ function renderTop(){
  const sk=streak();
  $('stats').innerHTML=[[st+'/'+G(),'Temas estudiados'],[dom,'Dominados'],[due,'Repasos hoy',due>0],[sk,sk===1?'Día de racha':'Días de racha']].map(([b,s,h])=>`<div class="stat${h?' hot':''}"><b>${b}</b><span>${s}</span></div>`).join('');
  $('plant').classList.toggle('thirsty',!studied);
- $('hint').textContent=studied?'Regada hoy ✓':'Riégala al estudiar';
+ $('hint').textContent=studied?'Regada hoy ✓':'Riégala al estudiar';$('unw').hidden=!studied;
 }
 function renderDue(){
  const n=N(),rows=[];
@@ -470,6 +477,11 @@ $('savetits').addEventListener('click',()=>{
 });
 
 $('undo').addEventListener('click',()=>{if(undoFn)undoFn();undoFn=null;$('toast').classList.remove('on')});
+$('unw').addEventListener('click',()=>{
+ const t=today();if(!S.dias.includes(t))return;
+ S.dias=S.dias.filter(d=>d!==t);put('dias',{list:S.dias});renderTop();
+ toast('Riego de hoy quitado',()=>{if(!S.dias.includes(t)){S.dias=[t,...S.dias].sort().reverse();put('dias',{list:S.dias});renderTop()}});
+});
 const plant=$('plant');let wetT=0;
 plant.addEventListener('click',()=>{
  const had=S.dias.includes(today());logDay();renderTop();
