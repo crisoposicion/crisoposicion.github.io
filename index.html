@@ -367,7 +367,7 @@ summary{font-family:Outfit,sans-serif;font-size:20px;font-weight:600;cursor:poin
 
 <script>
 {
-const BLOQ=[['G1','Bloque 1 Geología',[2,4,5]],['G2','Bloque 2 Geología',[6,9,10]],['EZE','Bloque EZE',[31,47,48]],['F1','Fisiología 1',[52,53,54]],['F2','Fisiología 2',[56,60,61]],['IG','I + Genética',[62,63,64]],['EX','Bloque extra',[11,29]]];
+const BLOQ=[['G1','Bloque 1 Geología',[2,4,5]],['G2','Bloque 2 Geología',[6,9,10]],['EZE','Bloque EZE',[31,47,48]],['F1','Fisiología 1',[52,53,54]],['F2','Fisiología 2',[56,60,61]],['IG','I + Genética',[62,63,64]],['EX','Bloque extra',[24,65]]];
 const BT0=Object.fromEntries(BLOQ.map(b=>[b[0],b[2]]));
 const INI=[2,4,5,6,9,10,31,47,48];
 const PLAN=[
@@ -388,7 +388,7 @@ const PLAN=[
  ['2027-03-15','Tema 64 + repaso bloque 2G',[64,'G2']],
  ['2027-03-22','Repaso bloque I + Genética',['IG']],
  ['2027-03-29','Repaso F1 y F2',['F1','F2']],
- ['2027-04-05','Temas 11 y 29',['EX']],
+ ['2027-04-05','Temas 24 y 65',['EX']],
  ['2027-04-12','Repaso bloque I + Genética',['IG']],
  ['2027-04-19','Repaso bloque extra + 1G',['EX','G1']],
  ['2027-04-26','Repaso 2G + EZE',['G2','EZE']],
@@ -422,6 +422,9 @@ const LS='opos-bg-v1';
 let S={t:{},aj:{fecha:'2027-06-19',bolas:5},dias:[],tit:[],ck:null,wk:{}};
 try{const r=localStorage.getItem(LS);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 if(!S.wk||typeof S.wk!=='object')S.wk={};
+{const fx=a=>a.map(n=>n===11?24:n===29?65:n);
+ if(Array.isArray(S.bloq))S.bloq.forEach(b=>{if(/extra/i.test(b[1]))b[2]=fx(b[2])});
+ if(Array.isArray(S.plan))S.plan.forEach(w=>{if(w[2].includes(11)&&w[2].includes(29)){w[2]=fx(w[2]);w[1]=w[1].replace('11 y 29','24 y 65')}});}
 
 let undoFn=null,toastT=0,sel=null,filt='all',balls=[],pick=null,tEnd=0,tInt=0;
 
