@@ -679,7 +679,7 @@ function horRow(x){return`<div class="hr"><input type="time" value="${esc(x[0].p
 function openEd(kind,o){
  edCtx={kind,...o};
  if(kind==='wk'){const p=P().find(x=>x[0]===o.d);
-  sheet(`<h3>Semana del ${rng(o.d)}</h3><label class="fl">Qué toca<input type="text" id="e-txt" value="${esc(p?p[1]:'')}" placeholder="Por ejemplo: Tema 53 + repaso bloque 2G"></label>
+  sheet(`<h3>Semana del ${rng(o.d)}</h3><label class="fl">Qué toca<input type="text" id="e-txt" value="${esc(p?p[1]:'')}" placeholder="Por ejemplo: Tema 53 + repaso bloque 2 Geología"></label>
   <label class="fl">Temas de esa semana (números separados por comas)<input type="text" inputmode="numeric" id="e-tem" value="${p?p[2].join(', '):''}" placeholder="53, 6, 9, 10"></label>
   <div class="acts"><button class="go" data-s="save">Guardar</button>${p?'<button class="sec" data-s="del">Quitar del plan</button>':''}<button class="sec" data-s="close">Cancelar</button></div>`)}
  else if(kind==='hor'){
