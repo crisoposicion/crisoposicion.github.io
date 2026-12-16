@@ -28,6 +28,7 @@
 --ok:light-dark(#0a8a87,#4fd6cf);
 --warn:light-dark(#b86a00,#ffb84d);
 --lm:light-dark(#ffb46b,#9a5a12);--lf:light-dark(#ffc2b8,#6e2a22);
+--mdom:light-dark(#1f9a4a,#5fd38a);--mmed:light-dark(#ef8a00,#ffb547);--mflo:light-dark(#d92f2f,#ff6b6b);
 --l1:light-dark(#ffe08a,#6b5410);--l2:light-dark(#5fd0c9,#1f8a84);--l3:light-dark(#0a5f5c,#7ff0e6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -103,7 +104,6 @@ section>h2{font-size:24px;margin-bottom:4px}
 .grid button.dim{opacity:.25}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--soft);margin-top:10px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:4px;border:1px solid var(--line)}
-.legend i.lgf{width:16px;height:16px;vertical-align:-3px;background:var(--lf);border:0;background-image:repeating-linear-gradient(90deg,var(--accent) 0 3px,transparent 3px 5px),repeating-linear-gradient(90deg,var(--accent) 0 3px,transparent 3px 5px),repeating-linear-gradient(0deg,var(--accent) 0 3px,transparent 3px 5px),repeating-linear-gradient(0deg,var(--accent) 0 3px,transparent 3px 5px);background-size:100% 2px,100% 2px,2px 100%,2px 100%;background-position:0 0,0 100%,0 0,100% 0;background-repeat:no-repeat;border-radius:3px}
 #panel{margin-top:12px}
 #panel .row{align-items:flex-start}
 #panel label{display:block;font-size:13px;font-weight:800;color:var(--soft);margin:12px 0 4px}
@@ -210,6 +210,10 @@ section>h2{font-size:24px;margin-bottom:4px}
 .br input:nth-child(2){grid-column:1}
 .br .x{grid-column:2;grid-row:1}
 .set1{display:grid;gap:8px;margin-bottom:14px}.set1 label{display:grid;gap:4px;font-size:13px;font-weight:800;color:var(--soft)}.set1 input{width:100%;color:var(--ink);font-weight:400}
+.legend i.lgb{width:16px;height:16px;vertical-align:-3px;border:0;background-color:var(--card);background-image:repeating-linear-gradient(90deg,var(--c) 0 3px,transparent 3px 5px),repeating-linear-gradient(90deg,var(--c) 0 3px,transparent 3px 5px),repeating-linear-gradient(0deg,var(--c) 0 3px,transparent 3px 5px),repeating-linear-gradient(0deg,var(--c) 0 3px,transparent 3px 5px);background-size:100% 2.5px,100% 2.5px,2.5px 100%,2.5px 100%;background-position:0 0,0 100%,0 0,100% 0;background-repeat:no-repeat;border-radius:3px}
+.m-dom{border:3px dashed var(--mdom)!important}.m-med{border:3px dashed var(--mmed)!important}.m-flo{border:3px dashed var(--mflo)!important}
+.dm .on.d-dom,.dm .on.d-med,.dm .on.d-flo{background:var(--card);color:var(--ink);border-width:3px;border-style:dashed}
+.dm .on.d-dom{border-color:var(--mdom)}.dm .on.d-med{border-color:var(--mmed)}.dm .on.d-flo{border-color:var(--mflo)}
 .ck{display:grid;gap:14px}
 .ck h3{font-size:19px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .ck h3 small{font-family:Nunito,sans-serif;font-size:14px;color:var(--soft);font-weight:700}
@@ -295,7 +299,8 @@ summary{font-family:Outfit,sans-serif;font-size:20px;font-weight:600;cursor:poin
    <button data-f="all">Todos</button><button data-f="new">Sin empezar</button><button data-f="dom">Dominados</button><button data-f="med">A medias</button><button data-f="flo">Flojos</button>
   </div>
   <div id="grid"></div>
-  <div class="legend"><span><i></i>Sin empezar</span><span><i style="background:var(--l1)"></i>Estudiado</span><span><i style="background:var(--l2)"></i>Repasado</span><span><i style="background:var(--l3)"></i>Dominado</span><span><i style="background:var(--lm)"></i>A medias</span><span><i class="lgf"></i>Flojo</span></div>
+  <div class="legend"><span><i></i>Sin empezar</span><span><i style="background:var(--l1)"></i>Estudiado</span><span><i style="background:var(--l2)"></i>Repasado</span></div>
+  <div class="legend" style="margin-top:4px"><span><i class="lgb" style="--c:var(--mdom)"></i>Dominado</span><span><i class="lgb" style="--c:var(--mmed)"></i>A medias</span><span><i class="lgb" style="--c:var(--mflo)"></i>Flojo</span></div>
   <div id="panel"></div>
  </section>
 
@@ -442,7 +447,9 @@ function rec(n){
  if(r.est===undefined){return{est:(r.lvl||0)>=1,rep:Math.max(0,(r.lvl||0)-1),dom:(r.lvl||0)>=3?'dom':r.flojo?'flo':'',nota:r.nota||''}}
  return{est:!!r.est,rep:+r.rep||0,dom:['dom','med','flo'].includes(r.dom)?r.dom:'',nota:r.nota||''};
 }
-const stOf=r=>r.dom||(r.rep>0?'rep':r.est?'est':'new');
+const stOf=r=>r.rep>0?'rep':r.est?'est':'new';
+const tc=r=>cls[stOf(r)]+(r.dom?' m-'+r.dom:'');
+const stTxt=r=>ST[stOf(r)]+(r.dom?' · '+ST[r.dom]:'');
 const cls={new:'l0',est:'l1',rep:'l2',dom:'l3',med:'lm',flo:'lf'};
 
 function renderTop(){
@@ -464,7 +471,7 @@ function renderHorario(){
  $('hoy').innerHTML=`<div class="eh"><h3 class="dh">${DIAS[wd]}</h3><button class="ed" data-ed="hor" data-k="${wd}">Editar</button></div><ul class="hor">${dayRows(H(wd),now)}</ul>`;
  $('semana').innerHTML=[1,2,3,4,5,6,0].map(k=>`<div class="eh"><h3 class="dh">${DIAS[k]}</h3><button class="ed" data-ed="hor" data-k="${k}">Editar</button></div><ul class="hor">${dayRows(H(k),k===wd?now:null)}</ul>`).join('');
 }
-function chips(ts){return`<div class="chips">${ts.map(n=>{const r=rec(n);return`<button class="chip ${cls[stOf(r)]}" data-n="${n}">${n}</button>`}).join('')}</div>`}
+function chips(ts){return`<div class="chips">${ts.map(n=>{const r=rec(n);return`<button class="chip ${tc(r)}" data-n="${n}">${n}</button>`}).join('')}</div>`}
 function nowTask(){
  const d=new Date(),wd=d.getDay(),now=d.getHours()*60+d.getMinutes(),L=H(wd);
  if(!L.length)return`<span class="k">Hoy</span><b>Día libre</b>`;
@@ -511,7 +518,7 @@ function match(r){
 }
 function renderGrid(){
  $('grid').innerHTML=B().map(([k,name,ts])=>`<div class="blk"><h3>${name}</h3><div class="grid">${ts.map(n=>{const r=rec(n),s=stOf(r);
-  return`<button data-n="${n}" class="${cls[s]}${sel===n?' sel':''}${match(r)?'':' dim'}" aria-label="Tema ${n}: ${esc(title(n))}, ${ST[s]}">${n}</button>`}).join('')}</div></div>`).join('');
+  return`<button data-n="${n}" class="${tc(r)}${sel===n?' sel':''}${match(r)?'':' dim'}" aria-label="Tema ${n}: ${esc(title(n))}, ${stTxt(r)}">${n}</button>`}).join('')}</div></div>`).join('');
  for(const x of document.querySelectorAll('#filters button'))x.setAttribute('aria-pressed',String(x.dataset.f===filt));
 }
 function renderPanel(){
@@ -519,8 +526,8 @@ function renderPanel(){
  const r=rec(sel),s=stOf(r),blk=B().find(b=>b[2].includes(sel));
  const D=[['dom','Dominio absoluto'],['med','Más o menos me lo sé'],['flo','Pichí pichá']];
  $('panel').innerHTML=`<div class="card" data-n="${sel}">
-  <div class="row"><div class="num ${cls[s]}">${sel}</div>
-   <div class="tt"><h3>${esc(title(sel))}</h3><p>${ST[s]}${blk?' · '+blk[1]:''}</p></div>
+  <div class="row"><div class="num ${tc(r)}">${sel}</div>
+   <div class="tt"><h3>${esc(title(sel))}</h3><p>${stTxt(r)}${blk?' · '+blk[1]:''}</p></div>
    <button class="x" data-a="close" aria-label="Cerrar ficha">×</button></div>
   <div class="acts" style="margin-top:12px">${r.est?'<button class="sec mk on" data-a="noest">✓ Estudiado</button>':'<button class="go" data-a="est">Marcar como estudiado</button>'}</div>
   <div class="rep"><span>Repasos hechos</span><button class="sec" data-a="rm" aria-label="Un repaso menos"${r.rep?'':' disabled'}>−</button><b>${r.rep}</b><button class="sec" data-a="rp" aria-label="Un repaso más">+</button></div>
@@ -543,7 +550,7 @@ function renderProb(){
 }
 function renderBalls(){
  $('balls').innerHTML=balls.map((n,i)=>`<button class="ball pop" style="animation-delay:${i*.15}s" data-n="${n}" aria-pressed="${pick===n}">${n}</button>`).join('');
- $('blist').innerHTML=balls.map(n=>`<li><b>${n}</b><span>${esc(title(n))} · <span style="color:var(--soft)">${T().includes(n)?ST[stOf(rec(n))]:'no lo preparas'}</span></span></li>`).join('');
+ $('blist').innerHTML=balls.map(n=>`<li><b>${n}</b><span>${esc(title(n))} · <span style="color:var(--soft)">${T().includes(n)?stTxt(rec(n)):'no lo preparas'}</span></span></li>`).join('');
  $('tbox').hidden=!balls.length;
 }
 function renderCk(){
