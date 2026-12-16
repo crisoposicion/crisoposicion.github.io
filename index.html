@@ -170,6 +170,7 @@ section>h2{font-size:24px;margin-bottom:4px}
 .ahora{width:100%;max-width:260px;background:rgba(255,255,255,.14);border-radius:14px;padding:9px 11px}
 .ahora b{display:block;font-family:Outfit,sans-serif;font-size:clamp(15px,4vw,19px);line-height:1.15;color:#fff;margin:2px 0}
 .ahora small{display:block;font-size:12.5px;line-height:1.35;font-weight:700;color:#d6f5f2}
+.ahora .fr{display:block;font-family:Outfit,sans-serif;font-weight:700;font-size:14px;color:#06302f;background:#ffd166;border-radius:10px;padding:4px 10px;width:max-content;max-width:100%;margin-bottom:6px}
 .ahora .k{font-size:12px;font-weight:800;color:#ffd166}
 .tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:760px;margin:0 auto;padding:10px 16px;background:var(--bg)}
 .tabs button{min-height:44px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-weight:800;font-size:16px}
@@ -484,7 +485,8 @@ function nowTask(){
  const d=new Date(),wd=d.getDay(),now=d.getHours()*60+d.getMinutes(),L=H(wd);
  if(!L.length)return`<span class="k">Hoy</span><b>Día libre</b>`;
  const cur=L.find(x=>now>=mins(x[0])&&now<mins(x[1])),nx=L.find(x=>mins(x[0])>now);
- if(cur)return`<span class="k">Ahora te toca</span><b>${esc(cur[2])}</b><small>${hm(cur[0])}–${hm(cur[1])}${nx?' · Luego: '+esc(nx[2])+' a las '+hm(nx[0]):''}</small>`;
+ const FR={'Estudiar temario':'Buenos días, Cris. Mucha fuerza.'};
+ if(cur)return`${FR[cur[2]]?`<span class="fr">${esc(FR[cur[2]])}</span>`:''}<span class="k">Ahora te toca</span><b>${esc(cur[2])}</b><small>${hm(cur[0])}–${hm(cur[1])}${nx?' · Luego: '+esc(nx[2])+' a las '+hm(nx[0]):''}</small>`;
  if(nx)return`<span class="k">A las ${hm(nx[0])}</span><b>${esc(nx[2])}</b><small>Hasta entonces, a tu aire</small>`;
  const t=H((wd+1)%7)[0];if(!t)return`<span class="k">Ahora toca descansar</span><b>Buenas noches</b>`;return`<span class="k">Ahora toca descansar</span><b>Buenas noches</b><small>Mañana a las ${hm(t[0])}: ${esc(t[2])}</small>`;
 }
