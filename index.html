@@ -165,9 +165,10 @@ section>h2{font-size:24px;margin-bottom:4px}
 .pl .pd{min-width:7.5em;color:var(--soft);font-weight:700;font-size:14px}
 .pl li.cur{background:var(--track);border-radius:10px;padding:0 8px;font-weight:800}
 .pl li.past{opacity:.6}
-.ahora{margin:12px 0 0;background:rgba(255,255,255,.14);border-radius:14px;padding:10px 12px;max-width:34ch}
-.ahora b{display:block;font-family:Outfit,sans-serif;font-size:20px;line-height:1.15;color:#fff}
-.ahora small{display:block;font-size:13px;font-weight:700;color:#d6f5f2}
+.rcol{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:10px;padding-top:4px}
+.ahora{width:100%;max-width:260px;background:rgba(255,255,255,.14);border-radius:14px;padding:9px 11px}
+.ahora b{display:block;font-family:Outfit,sans-serif;font-size:clamp(15px,4vw,19px);line-height:1.15;color:#fff;margin:2px 0}
+.ahora small{display:block;font-size:12.5px;line-height:1.35;font-weight:700;color:#d6f5f2}
 .ahora .k{font-size:12px;font-weight:800;color:#ffd166}
 .tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:760px;margin:0 auto;padding:10px 16px;background:var(--bg)}
 .tabs button{min-height:44px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-weight:800;font-size:16px}
@@ -219,10 +220,11 @@ summary{font-family:Outfit,sans-serif;font-size:20px;font-weight:600;cursor:poin
    <h1>Oposición profesorado secundaria, Biología y Geología</h1>
    <p class="count" id="count">Murcia 2027</p>
    <p class="sum" id="sum">Cargando…</p>
-   <div class="ahora" id="ahora"></div>
    <p class="rem">No todos los días se rinde igual, y no pasa nada. Lo que cuenta es seguir.</p>
    <div class="fx"><button class="fbtn" id="fbtn" aria-expanded="false" aria-label="Cambiar fecha del examen">Cambiar fecha</button><input type="date" id="fecha" aria-label="Fecha del examen" hidden></div>
   </div>
+  <div class="rcol">
+  <div class="ahora" id="ahora"></div>
   <div class="pw">
   <button class="plant" id="plant" aria-label="Regar la caléndula: apuntar que hoy has estudiado">
    <svg viewBox="0 0 300 300" aria-hidden="true">
@@ -242,6 +244,7 @@ summary{font-family:Outfit,sans-serif;font-size:20px;font-weight:600;cursor:poin
    </svg>
   </button>
   <div class="hrow"><span class="hint" id="hint">Riégala al estudiar</span></div><button class="unw" id="unw" hidden aria-label="Deshacer el riego de hoy" title="Deshacer el riego de hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v6h6"/></svg></button>
+  </div>
   </div>
  </div>
 </header>
