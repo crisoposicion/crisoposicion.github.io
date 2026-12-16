@@ -183,7 +183,7 @@ section>h2{font-size:24px;margin-bottom:4px}
 .cal .d.out{opacity:.35}
 .cal .d.hoy{outline:2px solid var(--band);outline-offset:-1px}
 .cal .d .x{position:absolute;right:4px;bottom:0;font-size:16px;color:var(--accent);font-weight:800;width:auto;height:auto}
-.cal .w{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:4px 8px 8px;font-size:14px;font-weight:700;color:var(--ink)}
+.cal .w{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:8px 8px 4px;margin-top:14px;font-size:14px;font-weight:700;color:var(--ink)}
 .cal .w.cur{background:var(--track);border-radius:8px}
 .cal .w input{width:20px;height:20px;min-height:0;accent-color:var(--band);flex:none}
 .cal .w.done span{color:var(--soft);text-decoration:line-through}
@@ -354,11 +354,6 @@ summary{font-family:Outfit,sans-serif;font-size:20px;font-weight:600;cursor:poin
  <section style="margin-top:6px">
   <h2>Calendario de repasos</h2>
   <p class="lead">Tu plan semana a semana. Los días que riegas la caléndula salen marcados con ✕.</p>
-  <div class="card ics">
-   <h3>Pasarlo al calendario del iPhone</h3>
-   <p class="lead" style="font-size:14px;margin:4px 0 10px">Añade tu plan de temas y repasos: cada semana aparece en el calendario de lunes a domingo, con los temas que tocan. El iPhone te preguntará si quieres añadir los eventos.</p>
-   <div class="acts"><button class="go" id="icsplan">Añadir plan al calendario</button></div>
-  </div>
   <div id="cal"></div>
  </section>
  <section>
@@ -497,11 +492,11 @@ function renderCal(){
   let d=iso(first);d=addDays(d,-((first.getDay()+6)%7));const end=iso(last),c=[];
   ['L','M','X','J','V','S','D'].forEach(x=>c.push(`<div class="dw">${x}</div>`));
   while(d<=end){
-   for(let k=0;k<7;k++){const dd=addDays(d,k),out=+dd.slice(5,7)!==mo;
-    c.push(`<div class="d${out?' out':''}${dd===t?' hoy':''}">${+dd.slice(8)}${!out&&dias.has(dd)?'<span class="x">✕</span>':''}</div>`)}
    const p=P().find(x=>x[0]===d);
    if(+d.slice(5,7)===mo||d<iso(first)&&!M.includes(d.slice(0,7))){if(p){const done=!!S.wk[d];c.push(`<div class="w${d===m0?' cur':''}${done?' done':''}"><label><input type="checkbox" data-w="${d}"${done?' checked':''}><span>${esc(p[1])}</span></label><button class="ed" data-ed="wk" data-d="${d}" aria-label="Editar la semana">Editar</button></div>`)}
     else c.push(`<div class="w empty"><button class="ed" data-ed="wk" data-d="${d}">+ Añadir plan a esta semana</button></div>`)}
+   for(let k=0;k<7;k++){const dd=addDays(d,k),out=+dd.slice(5,7)!==mo;
+    c.push(`<div class="d${out?' out':''}${dd===t?' hoy':''}">${+dd.slice(8)}${!out&&dias.has(dd)?'<span class="x">✕</span>':''}</div>`)}
    d=addDays(d,7);
   }
   return`<div class="mes"><h3>${(m=>m[0].toUpperCase()+m.slice(1))(first.toLocaleDateString('es-ES',{month:'long'}))} ${y}</h3><div class="cal">${c.join('')}</div></div>`}).join('');
@@ -673,21 +668,6 @@ plant.addEventListener('click',()=>{
  if(!had)toast('Día de estudio apuntado',()=>{S.dias=S.dias.filter(d=>d!==today());put();renderTop()});
 });
 
-function icsEsc(t){return String(t).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
-function icsDate(d){return d.replace(/-/g,'')}
-function stamp(){const d=new Date();return d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+'T'+pad(d.getUTCHours())+pad(d.getUTCMinutes())+pad(d.getUTCSeconds())+'Z'}
-function icsWrap(ev,name){return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//crisoposicion//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:'+icsEsc(name),...ev,'END:VCALENDAR'].join('\r\n')+'\r\n'}
-function openIcs(txt,fname){
- const blob=new Blob([txt],{type:'text/calendar;charset=utf-8'}),u=URL.createObjectURL(blob);
- const a=document.createElement('a');a.href=u;a.rel='noopener';
- if(!/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)||!('ontouchend' in document))a.download=fname;
- document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},60000);
-}
-$('icsplan').addEventListener('click',()=>{
- const st=stamp(),ev=P().filter(w=>w[0]>=monday()).flatMap(w=>['BEGIN:VEVENT','UID:plan-'+w[0]+'@crisoposicion','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+icsDate(w[0]),'DTEND;VALUE=DATE:'+icsDate(addDays(w[0],7)),'SUMMARY:'+icsEsc(w[1]+(w[2].length?' (temas '+w[2].join(', ')+')':'')),'DESCRIPTION:'+icsEsc('Plan de la oposición. Semana del '+rng(w[0])+(w[2].length?'. Temas: '+w[2].join(', '):'')+'.'),'TRANSP:TRANSPARENT','END:VEVENT']);
- if(!ev.length)return toast('No hay semanas pendientes en el plan',null);
- openIcs(icsWrap(ev,'Oposición: plan de repasos'),'plan-repasos.ics');
-});
 function sheet(h){$('sbox').innerHTML=h;$('sheet').hidden=false;document.body.style.overflow='hidden'}
 function closeSheet(){$('sheet').hidden=true;$('sbox').innerHTML='';document.body.style.overflow=''}
 let edCtx=null;
