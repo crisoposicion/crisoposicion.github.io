@@ -165,6 +165,26 @@ section>h2{font-size:24px;margin-bottom:4px}
 .pl .pd{min-width:7.5em;color:var(--soft);font-weight:700;font-size:14px}
 .pl li.cur{background:var(--track);border-radius:10px;padding:0 8px;font-weight:800}
 .pl li.past{opacity:.6}
+.ahora{margin:12px 0 0;background:rgba(255,255,255,.14);border-radius:14px;padding:10px 12px;max-width:34ch}
+.ahora b{display:block;font-family:Outfit,sans-serif;font-size:20px;line-height:1.15;color:#fff}
+.ahora small{display:block;font-size:13px;font-weight:700;color:#d6f5f2}
+.ahora .k{font-size:12px;font-weight:800;color:#ffd166}
+.tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:760px;margin:0 auto;padding:10px 16px;background:var(--bg)}
+.tabs button{min-height:44px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-weight:800;font-size:16px}
+.tabs button[aria-selected=true]{background:var(--band);border-color:var(--band);color:#fff}
+.lnk{margin-top:10px;border:0;background:none;padding:0;min-height:44px;font-weight:800;color:var(--band);text-decoration:underline;text-underline-offset:3px}
+.mes{margin-bottom:18px}
+.mes h3{font-size:20px;margin:0 0 6px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;font-size:14px}
+.cal .dw{text-align:center;font-weight:800;font-size:12px;color:var(--soft);padding:2px 0}
+.cal .d{position:relative;min-height:38px;border-radius:8px;background:var(--card);border:1px solid var(--line);padding:2px 5px;font-weight:700}
+.cal .d.out{opacity:.35}
+.cal .d.hoy{outline:2px solid var(--band);outline-offset:-1px}
+.cal .d .x{position:absolute;right:4px;bottom:0;font-size:16px;color:var(--accent);font-weight:800;width:auto;height:auto}
+.cal .w{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:4px 8px 8px;font-size:14px;font-weight:700;color:var(--ink)}
+.cal .w.cur{background:var(--track);border-radius:8px}
+.cal .w input{width:20px;height:20px;min-height:0;accent-color:var(--band);flex:none}
+.cal .w.done span{color:var(--soft);text-decoration:line-through}
 .ck{display:grid;gap:14px}
 .ck h3{font-size:19px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .ck h3 small{font-family:Nunito,sans-serif;font-size:14px;color:var(--soft);font-weight:700}
@@ -199,6 +219,7 @@ summary{font-family:Outfit,sans-serif;font-size:20px;font-weight:600;cursor:poin
    <h1>Oposición profesorado secundaria, Biología y Geología</h1>
    <p class="count" id="count">Murcia 2027</p>
    <p class="sum" id="sum">Cargando…</p>
+   <div class="ahora" id="ahora"></div>
    <p class="rem">No todos los días se rinde igual, y no pasa nada. Lo que cuenta es seguir.</p>
    <div class="fx"><button class="fbtn" id="fbtn" aria-expanded="false" aria-label="Cambiar fecha del examen">Cambiar fecha</button><input type="date" id="fecha" aria-label="Fecha del examen" hidden></div>
   </div>
@@ -224,19 +245,20 @@ summary{font-family:Outfit,sans-serif;font-size:20px;font-weight:600;cursor:poin
   </div>
  </div>
 </header>
+<nav class="tabs" id="tabs"><button data-t="hoy">Hoy</button><button data-t="calendario">Calendario</button></nav>
 <main>
+<div id="v-hoy">
  <div class="stats" id="stats"></div>
 
  <section>
   <h2>Tu horario de hoy</h2>
   <div class="card" id="hoy"></div>
-  <details class="wkd"><summary>Ver toda la semana</summary><div id="semana"></div><p class="lead" style="margin-top:10px">Libre: mañana o tarde del sábado o domingo.</p></details>
  </section>
 
  <section>
   <h2>Plan de esta semana</h2>
   <div class="card" id="plan"></div>
-  <details class="wkd"><summary>Ver el plan completo</summary><div id="planall"></div></details>
+  <button class="lnk" data-go="calendario">Ver el calendario completo</button>
  </section>
 
  <section>
@@ -292,6 +314,19 @@ summary{font-family:Outfit,sans-serif;font-size:20px;font-weight:600;cursor:poin
  </details>
 
  <p class="note" id="note"></p>
+</div>
+<div id="v-calendario" hidden>
+ <section style="margin-top:6px">
+  <h2>Calendario de repasos</h2>
+  <p class="lead">Tu plan semana a semana. Los días que riegas la caléndula salen marcados con ✕.</p>
+  <div id="cal"></div>
+ </section>
+ <section>
+  <h2>Horario semanal</h2>
+  <div class="card" id="semana"></div>
+  <p class="lead" style="margin-top:10px">Libre: mañana o tarde del sábado o domingo.</p>
+ </section>
+</div>
 </main>
 <div class="toast" id="toast" role="status"><span id="toasttxt"></span><button id="undo">Deshacer</button></div>
 
@@ -394,14 +429,39 @@ function renderHorario(){
  $('semana').innerHTML=[1,2,3,4,5,6,0].map(k=>`<h3 class="dh">${DIAS[k]}</h3><ul class="hor">${dayRows(HOR[k],k===wd?now:null)}</ul>`).join('');
 }
 function chips(ts){return`<div class="chips">${ts.map(n=>{const r=rec(n);return`<button class="chip ${cls[stOf(r)]}" data-n="${n}">${n}</button>`}).join('')}</div>`}
+function nowTask(){
+ const d=new Date(),wd=d.getDay(),now=d.getHours()*60+d.getMinutes(),L=HOR[wd];
+ const cur=L.find(x=>now>=mins(x[0])&&now<mins(x[1])),nx=L.find(x=>mins(x[0])>now);
+ if(cur)return`<span class="k">Ahora te toca</span><b>${esc(cur[2])}</b><small>${cur[0]}–${cur[1]}${nx?' · Luego: '+esc(nx[2])+' a las '+nx[0]:''}</small>`;
+ if(nx)return`<span class="k">A las ${nx[0]}</span><b>${esc(nx[2])}</b><small>Hasta entonces, a tu aire</small>`;
+ const t=HOR[(wd+1)%7][0];return`<span class="k">Ahora toca descansar</span><b>Buenas noches</b><small>Mañana a las ${t[0]}: ${esc(t[2])}</small>`;
+}
+function renderCal(){
+ const M=['2026-12','2027-01','2027-02','2027-03','2027-04','2027-05'],t=today(),m0=monday(),dias=new Set(S.dias);
+ $('cal').innerHTML=M.map(ym=>{const[y,mo]=ym.split('-').map(Number),first=new Date(y,mo-1,1),last=new Date(y,mo,0);
+  let d=iso(first);d=addDays(d,-((first.getDay()+6)%7));const end=iso(last),c=[];
+  ['L','M','X','J','V','S','D'].forEach(x=>c.push(`<div class="dw">${x}</div>`));
+  while(d<=end){
+   for(let k=0;k<7;k++){const dd=addDays(d,k),out=+dd.slice(5,7)!==mo;
+    c.push(`<div class="d${out?' out':''}${dd===t?' hoy':''}">${+dd.slice(8)}${!out&&dias.has(dd)?'<span class="x">✕</span>':''}</div>`)}
+   const p=PLAN.find(x=>x[0]===d);
+   if(p&&+d.slice(5,7)===mo){const done=!!S.wk[d];c.push(`<label class="w${d===m0?' cur':''}${done?' done':''}"><input type="checkbox" data-w="${d}"${done?' checked':''}><span>${esc(p[1])}</span></label>`)}
+   d=addDays(d,7);
+  }
+  return`<div class="mes"><h3>${(m=>m[0].toUpperCase()+m.slice(1))(first.toLocaleDateString('es-ES',{month:'long'}))} ${y}</h3><div class="cal">${c.join('')}</div></div>`}).join('');
+}
+function showTab(t){
+ if(t!=='calendario')t='hoy';
+ $('v-hoy').hidden=t!=='hoy';$('v-calendario').hidden=t!=='calendario';
+ for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-selected',String(b.dataset.t===t));
+ if(t==='calendario')renderCal();
+}
 function renderPlan(){
  const m=monday(),cur=PLAN.find(p=>p[0]===m),next=PLAN.find(p=>p[0]>m);
  if(cur){const done=!!S.wk[cur[0]];
   $('plan').innerHTML=`<p class="wr">Semana del ${rng(cur[0])}</p><h3 class="wt">${esc(cur[1])}</h3>${chips(temasDe(cur[2]))}
    <label class="wdone"><input type="checkbox" data-w="${cur[0]}"${done?' checked':''}><span>Semana hecha</span></label>`;
  }else $('plan').innerHTML=`<p class="empty">${next?'Esta semana no tienes nada en el plan. Lo siguiente, la semana del '+rng(next[0])+': '+esc(next[1])+'.':'El plan de repasos ha terminado. ¡A por el examen!'}</p>`;
- $('planall').innerHTML='<ul class="pl">'+PLAN.map(p=>{const c=p[0]===m,past=p[0]<m,done=!!S.wk[p[0]];
-  return`<li class="${c?'cur':''}${past?' past':''}"><label><input type="checkbox" data-w="${p[0]}"${done?' checked':''}><span class="pd">${rng(p[0])}</span><span>${esc(p[1])}</span></label></li>`}).join('')+'</ul>';
 }
 function match(r){
  const s=stOf(r);
@@ -460,7 +520,7 @@ function renderSettings(){
  $('fbtn').textContent=S.aj.fecha?'Cambiar fecha':'Poner fecha del examen';
  $('nb').value=String(S.aj.bolas||5);
 }
-function render(){renderProb();renderTop();renderHorario();renderPlan();renderGrid();renderSettings()}
+function render(){renderProb();renderTop();renderHorario();renderPlan();renderGrid();renderSettings();$('ahora').innerHTML=nowTask();if(!$('v-calendario').hidden)renderCal()}
 function renderAll(){render();renderPanel();renderCk()}
 
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
@@ -491,7 +551,10 @@ function act(n,a){
 
 $('grid').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;const n=+b.dataset.n;sel=sel===n?null:n;renderGrid();renderPanel();if(sel)$('panel').scrollIntoView({block:'nearest',behavior:'smooth'})});
 $('plan').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;sel=+b.dataset.n;renderGrid();renderPanel();$('panel').scrollIntoView({block:'center',behavior:'smooth'})});
-for(const id of ['plan','planall'])$(id).addEventListener('change',e=>{const w=e.target.dataset&&e.target.dataset.w;if(!w)return;if(e.target.checked)S.wk[w]=true;else delete S.wk[w];put();renderPlan()});
+for(const id of ['plan','cal'])$(id).addEventListener('change',e=>{const w=e.target.dataset&&e.target.dataset.w;if(!w)return;if(e.target.checked)S.wk[w]=true;else delete S.wk[w];put();renderPlan();renderCal()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;location.hash=b.dataset.t==='hoy'?'':b.dataset.t;showTab(b.dataset.t);window.scrollTo({top:0})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;location.hash='calendario';showTab('calendario');window.scrollTo({top:0})});
+window.addEventListener('hashchange',()=>showTab(location.hash.slice(1)));
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;renderGrid()});
 $('panel').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;if(b.dataset.a==='close'){sel=null;renderGrid();renderPanel()}else act(sel,b.dataset.a)});
 $('panel').addEventListener('change',e=>{
@@ -551,7 +614,7 @@ plant.addEventListener('click',()=>{
  if(!had)toast('Día de estudio apuntado',()=>{S.dias=S.dias.filter(d=>d!==today());put();renderTop()});
 });
 
-renderAll();showT(MINS*60);
+renderAll();showT(MINS*60);showTab(location.hash.slice(1));
 setInterval(render,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 
