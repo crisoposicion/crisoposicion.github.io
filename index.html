@@ -103,6 +103,7 @@ section>h2{font-size:24px;margin-bottom:4px}
 .grid button.dim{opacity:.25}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--soft);margin-top:10px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:4px;border:1px solid var(--line)}
+.legend i.lgf{width:16px;height:16px;vertical-align:-3px;background:var(--lf);border:0;background-image:repeating-linear-gradient(90deg,var(--accent) 0 3px,transparent 3px 5px),repeating-linear-gradient(90deg,var(--accent) 0 3px,transparent 3px 5px),repeating-linear-gradient(0deg,var(--accent) 0 3px,transparent 3px 5px),repeating-linear-gradient(0deg,var(--accent) 0 3px,transparent 3px 5px);background-size:100% 2px,100% 2px,2px 100%,2px 100%;background-position:0 0,0 100%,0 0,100% 0;background-repeat:no-repeat;border-radius:3px}
 #panel{margin-top:12px}
 #panel .row{align-items:flex-start}
 #panel label{display:block;font-size:13px;font-weight:800;color:var(--soft);margin:12px 0 4px}
@@ -271,7 +272,7 @@ summary{font-family:Outfit,sans-serif;font-size:20px;font-weight:600;cursor:poin
    <button data-f="all">Todos</button><button data-f="new">Sin empezar</button><button data-f="dom">Dominados</button><button data-f="med">A medias</button><button data-f="flo">Flojos</button>
   </div>
   <div id="grid"></div>
-  <div class="legend"><span><i></i>Sin empezar</span><span><i style="background:var(--l1)"></i>Estudiado</span><span><i style="background:var(--l2)"></i>Repasado</span><span><i style="background:var(--l3)"></i>Dominado</span><span><i style="background:var(--lm)"></i>A medias</span><span><i style="background:var(--lf);border:2px dashed var(--accent)"></i>Flojo</span></div>
+  <div class="legend"><span><i></i>Sin empezar</span><span><i style="background:var(--l1)"></i>Estudiado</span><span><i style="background:var(--l2)"></i>Repasado</span><span><i style="background:var(--l3)"></i>Dominado</span><span><i style="background:var(--lm)"></i>A medias</span><span><i class="lgf"></i>Flojo</span></div>
   <div id="panel"></div>
  </section>
 
