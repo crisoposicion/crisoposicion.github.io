@@ -368,32 +368,32 @@ summary{font-family:Outfit,sans-serif;font-size:20px;font-weight:600;cursor:poin
 
 <script>
 {
-const BLOQ=[['G1','Bloque 1 Geología',[2,4,5]],['G2','Bloque 2 Geología',[6,9,10]],['EZE','Bloque EZE',[31,47,48]],['F1','Fisiología 1',[52,53,54]],['F2','Fisiología 2',[56,60,61]],['IG','I + Genética',[62,63,64]],['EX','Bloque extra',[24,65]]];
+const BLOQ=[['G1','Bloque 1 Geología',[2,4,5]],['G2','Bloque 2 Geología',[6,9,10]],['EZE','Bloque EZE',[31,47,48]],['F1','Bloque 1 Fisiología',[52,53,54]],['F2','Bloque 2 Fisiología',[56,60,61]],['IG','Bloque I + Genética',[62,63,64]],['EX','Bloque extra',[24,65]]];
 const BT0=Object.fromEntries(BLOQ.map(b=>[b[0],b[2]]));
 const INI=[2,4,5,6,9,10,31,47,48];
 const PLAN=[
  ['2026-12-07','Repaso bloque 1 Geología',['G1']],
  ['2026-12-14','Repaso bloque 2 Geología',['G2']],
  ['2026-12-21','Repaso bloque EZE',['EZE']],
- ['2026-12-28','Tema 52 + repaso bloque 1G',[52,'G1']],
- ['2027-01-04','Tema 53 + repaso bloque 2G',[53,'G2']],
+ ['2026-12-28','Tema 52 + repaso bloque 1 Geología',[52,'G1']],
+ ['2027-01-04','Tema 53 + repaso bloque 2 Geología',[53,'G2']],
  ['2027-01-11','Tema 54 + repaso bloque EZE',[54,'EZE']],
- ['2027-01-18','Repaso bloque 1F',['F1']],
- ['2027-01-25','Tema 56 + repaso bloque 1G',[56,'G1']],
- ['2027-02-01','Tema 60 + repaso bloque 2G',[60,'G2']],
+ ['2027-01-18','Repaso bloque 1 Fisiología',['F1']],
+ ['2027-01-25','Tema 56 + repaso bloque 1 Geología',[56,'G1']],
+ ['2027-02-01','Tema 60 + repaso bloque 2 Geología',[60,'G2']],
  ['2027-02-08','Tema 61 + repaso bloque EZE',[61,'EZE']],
- ['2027-02-15','Repaso bloque 2F',['F2']],
- ['2027-02-22','Repaso bloque 1F',['F1']],
+ ['2027-02-15','Repaso bloque 2 Fisiología',['F2']],
+ ['2027-02-22','Repaso bloque 1 Fisiología',['F1']],
  ['2027-03-01','Tema 62 + repaso bloque EZE',[62,'EZE']],
- ['2027-03-08','Tema 63 + repaso bloque 1G',[63,'G1']],
- ['2027-03-15','Tema 64 + repaso bloque 2G',[64,'G2']],
+ ['2027-03-08','Tema 63 + repaso bloque 1 Geología',[63,'G1']],
+ ['2027-03-15','Tema 64 + repaso bloque 2 Geología',[64,'G2']],
  ['2027-03-22','Repaso bloque I + Genética',['IG']],
- ['2027-03-29','Repaso F1 y F2',['F1','F2']],
+ ['2027-03-29','Repaso bloques 1 y 2 Fisiología',['F1','F2']],
  ['2027-04-05','Temas 24 y 65',['EX']],
  ['2027-04-12','Repaso bloque I + Genética',['IG']],
- ['2027-04-19','Repaso bloque extra + 1G',['EX','G1']],
- ['2027-04-26','Repaso 2G + EZE',['G2','EZE']],
- ['2027-05-03','Repaso F1 y F2',['F1','F2']]
+ ['2027-04-19','Repaso bloque extra + bloque 1 Geología',['EX','G1']],
+ ['2027-04-26','Repaso bloque 2 Geología + bloque EZE',['G2','EZE']],
+ ['2027-05-03','Repaso bloques 1 y 2 Fisiología',['F1','F2']]
 ];
 const temasDe=x=>[...new Set(x.flatMap(v=>typeof v==='number'?[v]:BT0[v]))];
 const LJ=(t,d)=>[['5:00','7:00','Estudiar temario','tem'],['7:00','7:30','Desayuno'],['7:30','15:00','Visita granja + comida'],['15:00','18:00','Programación didáctica (o visu)','prog'],['18:00','19:00','Vuelta a casa'],['19:00','20:30',t[0],t[1]],['20:30','21:30',d],['21:30','23:00','Cena + descanso']];
@@ -425,6 +425,10 @@ try{const r=localStorage.getItem(LS);if(r)S=Object.assign(S,JSON.parse(r))}catch
 if(!S.wk||typeof S.wk!=='object')S.wk={};
 {const fx=a=>a.map(n=>n===11?24:n===29?65:n);
  if(Array.isArray(S.bloq))S.bloq.forEach(b=>{if(/extra/i.test(b[1]))b[2]=fx(b[2])});
+ const nm={'Fisiología 1':'Bloque 1 Fisiología','Fisiología 2':'Bloque 2 Fisiología','I + Genética':'Bloque I + Genética'};
+ if(Array.isArray(S.bloq))S.bloq.forEach(b=>{if(nm[b[1]])b[1]=nm[b[1]]});
+ const un=t=>t.replace(/\bF1 y F2\b/,'bloques 1 y 2 Fisiología').replace(/\+ 1G\b/,'+ bloque 1 Geología').replace(/^Repaso 2G \+ EZE$/,'Repaso bloque 2 Geología + bloque EZE').replace(/\b([12])G\b/g,'$1 Geología').replace(/\b([12])F\b/g,'$1 Fisiología');
+ if(Array.isArray(S.plan))S.plan.forEach(w=>{w[1]=un(w[1])});
  if(Array.isArray(S.plan))S.plan.forEach(w=>{if(w[2].includes(11)&&w[2].includes(29)){w[2]=fx(w[2]);w[1]=w[1].replace('11 y 29','24 y 65')}});}
 
 let undoFn=null,toastT=0,sel=null,filt='all',balls=[],pick=null,tEnd=0,tInt=0;
